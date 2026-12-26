@@ -73,8 +73,9 @@ def main():
 
                     state = recognizer.update(features)
                     details = (
-                        f"Hip drop: {features['hip_drop']:.2f}  "
-                        f"Lean: {features['lean_deg']:.1f} deg"
+                            f"Hip drop: {features['hip_drop']:.3f}  "
+                            f"Lean: {features['lean_deg']:.1f} deg  "
+                            f"Threshold: 0.18"
                     )
 
             now = time.perf_counter()

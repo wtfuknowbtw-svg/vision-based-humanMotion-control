@@ -37,6 +37,13 @@ class TestMovementRecognizer(unittest.TestCase):
         })
         self.assertEqual(result, "LEANING_LEFT")
 
+    def test_missing_body_resets_state(self):
+        self.recognizer.state = "CROUCHING"
+
+        result = self.recognizer.update(None)
+
+        self.assertEqual(result, "NO_BODY")
+
     def test_requires_consecutive_frames(self):
         for _ in range(4):
             self.recognizer.update({
