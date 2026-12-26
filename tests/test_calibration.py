@@ -40,20 +40,25 @@ class TestBodyCalibration(unittest.TestCase):
 
         self.assertTrue(calibration.add(make_landmarks()))
         self.assertTrue(calibration.complete)
+        
+def test_baseline_values(self):
+    calibration = BodyCalibration(samples_required=3)
 
-    def test_baseline_values(self):
-        calibration = BodyCalibration(samples_required=3)
+    for _ in range(3):
+        calibration.add(make_landmarks())
 
-        for _ in range(3):
-            calibration.add(make_landmarks())
-
-        self.assertAlmostEqual(
-            calibration.baseline["shoulder_y"], 0.25
-        )
-        self.assertAlmostEqual(
-            calibration.baseline["hip_y"], 0.55
-        )
-
+    self.assertAlmostEqual(
+        calibration.baseline["shoulders"][1], 0.25
+    )
+    self.assertAlmostEqual(
+        calibration.baseline["hips"][1], 0.55
+    )
+    self.assertAlmostEqual(
+        calibration.baseline["left_knee"], 0.75
+    )
+    self.assertAlmostEqual(
+        calibration.baseline["right_knee"], 0.75
+    )
     def test_reset(self):
         calibration = BodyCalibration(samples_required=2)
 
