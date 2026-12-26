@@ -63,6 +63,7 @@ def main():
                 current = measure(landmarks, aspect)
 
                 if current is None:
+                    recognizer.update(None)
                     state = "BODY NOT VISIBLE"
                     details = "Move back into camera view"
                 else:
